@@ -34,10 +34,6 @@ AbsParameter::~AbsParameter(){
 AbsParameter::AbsParameter(const AbsParameter &)
 {}
 
-AbsParameter *AbsParameter::clone() const {
-  return _clone();
-}
-
   
 ParameterSum operator + (const AbsParameter & a, const AbsParameter & b) {
   std::shared_ptr<const AbsParameter> o1{a.clone()},o2{b.clone()};

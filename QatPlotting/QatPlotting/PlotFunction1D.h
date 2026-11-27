@@ -36,6 +36,7 @@
 #include <vector>
 #include <string>
 #include <limits.h>
+#include <memory>
 #include "QatGenericFunctions/AbsFunction.h"
 namespace Genfun {
   class Parameter;
@@ -63,6 +64,13 @@ public:
   // Assignment operator:
   PlotFunction1D & operator=(const PlotFunction1D &); 
 
+  // Move constructor:
+  PlotFunction1D(PlotFunction1D &&) noexcept =default;
+
+  //  Move Assignment operator:
+  PlotFunction1D & operator=(PlotFunction1D &&) noexcept =default; 
+
+  
   // Destructor
   virtual ~PlotFunction1D();
 
@@ -84,7 +92,7 @@ public:
 protected:
 
   class Clockwork;
-  Clockwork *c;
+  std::unique_ptr<Clockwork> c;
   
 
 };

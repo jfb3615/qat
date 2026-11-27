@@ -76,7 +76,6 @@ PlotFunction1D & PlotFunction1D::operator=(const PlotFunction1D & source){
 #include <iostream>
 // Destructor
 PlotFunction1D::~PlotFunction1D(){
-  delete c;
 }
 
 
