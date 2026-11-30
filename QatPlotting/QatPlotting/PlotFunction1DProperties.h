@@ -27,13 +27,10 @@
 class PlotFunction1DProperties {
 
  public:
-
-  QPen   pen;
+  QPen   pen{Qt::black,3};
   QBrush brush;
   double baseLine{0.0};
   unsigned int nPoints{500};
-
-
 };
 
 #endif
