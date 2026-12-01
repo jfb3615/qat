@@ -512,7 +512,7 @@ void PlotView::create() {
     
     
     QFont font;
-    font.setPointSize(24);
+    font.setPointSize(16);
     font.setFamily("Arial");
 
     

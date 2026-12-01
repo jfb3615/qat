@@ -50,7 +50,7 @@
         <string>Set the font size</string>
        </property>
        <property name="value">
-        <number>24</number>
+        <number>16</number>
        </property>
       </widget>
      </item>
@@ -118,7 +118,7 @@
      <item>
       <spacer>
        <property name="orientation">
-        <enum>Qt::Horizontal</enum>
+        <enum>Qt::Orientation::Horizontal</enum>
        </property>
        <property name="sizeHint" stdset="0">
         <size>
@@ -154,14 +154,14 @@
        </property>
        <property name="font">
         <font>
-         <pointsize>24</pointsize>
+         <pointsize>16</pointsize>
         </font>
        </property>
        <property name="horizontalScrollBarPolicy">
-        <enum>Qt::ScrollBarAlwaysOff</enum>
+        <enum>Qt::ScrollBarPolicy::ScrollBarAlwaysOff</enum>
        </property>
        <property name="lineWrapMode">
-        <enum>QTextEdit::WidgetWidth</enum>
+        <enum>QTextEdit::LineWrapMode::WidgetWidth</enum>
        </property>
        <property name="lineWrapColumnOrWidth">
         <number>1500</number>
@@ -247,10 +247,10 @@
         </palette>
        </property>
        <property name="frameShape">
-        <enum>QFrame::StyledPanel</enum>
+        <enum>QFrame::Shape::StyledPanel</enum>
        </property>
        <property name="frameShadow">
-        <enum>QFrame::Raised</enum>
+        <enum>QFrame::Shadow::Raised</enum>
        </property>
       </widget>
      </item>
@@ -259,10 +259,10 @@
    <item>
     <widget class="QDialogButtonBox" name="buttonBox">
      <property name="orientation">
-      <enum>Qt::Horizontal</enum>
+      <enum>Qt::Orientation::Horizontal</enum>
      </property>
      <property name="standardButtons">
-      <set>QDialogButtonBox::Ok</set>
+      <set>QDialogButtonBox::StandardButton::Ok</set>
      </property>
     </widget>
    </item>
