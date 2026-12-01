@@ -34,7 +34,7 @@ class <Function>:public AbsFunction {
 
   private:
     
-    const <Function> & operator=(const <Function> &right)=delete;
+    <Function> & operator=(const <Function> &right)=delete;
 
   };
 }
