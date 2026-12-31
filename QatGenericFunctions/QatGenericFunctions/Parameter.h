@@ -59,7 +59,10 @@ namespace Genfun {
   
     // Copy constructor
     Parameter(const Parameter & right);
-  
+
+    // Move constructor
+    Parameter (Parameter && right)=default;
+    
     // Destructor
     virtual ~Parameter();
 
@@ -68,7 +71,7 @@ namespace Genfun {
   
     // Accessor for the Parameter name
     const std::string & getName() const;
-
+    
     // Accessor for value
     virtual double getValue() const;
   
@@ -78,6 +81,9 @@ namespace Genfun {
     // Accessor for Upper Limit
     double getUpperLimit() const;
   
+    // SetName
+    void setName (const std::string & name);
+    
     // Set Value
     void setValue(double value);
   

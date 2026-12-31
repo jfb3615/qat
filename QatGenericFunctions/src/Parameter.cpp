@@ -44,6 +44,10 @@ const std::string & Parameter::getName() const {
   return _name;
 }
 
+void Parameter::setName(const std::string & s) {
+  _name=s;    
+}
+
 double Parameter::getValue() const
 {
   if (_origin) return _origin->getValue();
