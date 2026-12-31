@@ -1,9 +1,10 @@
-cmake_minimum_required(VERSION 3.10.0)
+cmake_minimum_required(VERSION 3.28)
 
 project(QatProject VERSION ${Qat_VERSION} LANGUAGES CXX)
 include (GNUInstallDirs)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_BUILD_TYPE Release)
 
 file( GLOB SOURCES *.cpp )
 file( GLOB FORMS   *.ui *.qrc)
@@ -24,9 +25,12 @@ find_package(Qt${QT_VERSION} COMPONENTS Widgets PrintSupport Svg REQUIRED)
 find_package(Eigen3 REQUIRED)
 
 
+include(CMakePackageConfigHelpers)
+set(QAT_FIND_DEPENDENCIES "find_dependency(Eigen3)\nfind_dependency(Qt${QT_VERSION} COMPONENTS Widgets)")
+
 
 add_executable( qat-project  ${HEADERS} ${SOURCES} ${FORMS} )
-target_link_libraries( qat-project PUBLIC Qt${QT_VERSION}::Widgets )
+target_link_libraries( qat-project PUBLIC Qt${QT_VERSION}::Widgets)
 target_include_directories( qat-project PUBLIC
    $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
    $<INSTALL_INTERFACE:include> )

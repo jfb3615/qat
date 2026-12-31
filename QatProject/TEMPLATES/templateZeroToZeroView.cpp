@@ -18,6 +18,7 @@ int main (int argc, char * * argv) {
 
 
   QApplication     app(argc,argv);
+  setLightPalette();
   
   QMainWindow window;
   QToolBar *toolBar=window.addToolBar("Tools");
@@ -26,41 +27,14 @@ int main (int argc, char * * argv) {
   quitAction->setShortcut(QKeySequence("q"));
   
   QObject::connect(quitAction, &QAction::triggered, &app, &QApplication::quit);
-  
-  PRectF rect;
-  rect.setXmin(0.0);
-  rect.setXmax(1.0);
-  rect.setYmin(0.0);
-  rect.setYmax(1.0);
-  
 
-  PlotView view(rect);
+  PlotView view({0.0,1.0,0.0,1.0});
   window.setCentralWidget(&view);
   
-  PlotStream titleStream(view.titleTextEdit());
-  titleStream << PlotStream::Clear()
-	      << PlotStream::Center() 
-	      << PlotStream::Family("Arial") 
-	      << PlotStream::Size(16)
-	      << PlotStream::EndP();
-  
-  
-  PlotStream xLabelStream(view.xLabelTextEdit());
-  xLabelStream << PlotStream::Clear()
-	       << PlotStream::Center()
-	       << PlotStream::Family("Arial")
-	       << PlotStream::Size(16)
-	       << PlotStream::EndP();
-  
-  PlotStream yLabelStream(view.yLabelTextEdit());
-  yLabelStream << PlotStream::Clear()
-	       << PlotStream::Center()
-	       << PlotStream::Family("Arial")
-	       << PlotStream::Size(16)
-	       << PlotStream::EndP();
-  
-  
-  
+  PlotStream (view.titleTextEdit())  << "" << PlotStream::EndP();
+  PlotStream (view.xLabelTextEdit()) << "" << PlotStream::EndP();
+  PlotStream (view.yLabelTextEdit()) << "" << PlotStream::EndP();
+
   window.show();
   app.exec();
   return 1;

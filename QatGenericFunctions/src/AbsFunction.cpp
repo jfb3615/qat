@@ -33,6 +33,7 @@
 #include "QatGenericFunctions/FunctionDirectProduct.h"
 #include "QatGenericFunctions/FixedConstant.h"
 #include "QatGenericFunctions/FunctionNumDeriv.h"
+#include "QatGenericFunctions/FunctionNumAntiderivative.h"
 #include "QatGenericFunctions/Variable.h"
 #include "QatGenericFunctions/FunctionNoop.h"
 #include "QatGenericFunctions/ParameterComposition.h"
@@ -76,6 +77,15 @@ Derivative AbsFunction::prime() const {
   return partial(0);
 }
 
+Antiderivative AbsFunction::integrate(double t0) const {
+  if (dimensionality()!=1) throw std::runtime_error("AbsFunction::integrate(double) called for a function of more than one variable");
+  FunctionNumAntiderivative fAntiderivative(*this,t0);
+  std::shared_ptr<const AbsFunction> antideriv{fAntiderivative.clone()};
+  return Antiderivative(antideriv);
+}
+
+
+ 
 FunctionSum operator + (const AbsFunction & a, const AbsFunction & b) {
   const std::shared_ptr<const AbsFunction> o1{a.clone()},o2{b.clone()};
   return FunctionSum(o1,o2);

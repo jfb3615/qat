@@ -58,7 +58,7 @@ namespace Genfun {
     virtual double getValue()  const=0;   
 
     // Every parameter must override this:
-    AbsParameter * clone() const;
+    virtual AbsParameter * clone() const=0;
 
     // Extra lingual type information:
     virtual Parameter *parameter() {return 0;}
@@ -68,8 +68,6 @@ namespace Genfun {
 
     // Cannot assign an AbsParameter:
     AbsParameter & operator= (const AbsParameter &);
-
-    virtual AbsParameter *_clone() const=0;
 
   };
 
@@ -100,18 +98,15 @@ typedef const AbsParameter & GENPARAMETER;
 // Poor man's covariant return type:
 #define PARAMETER_OBJECT_DEF(classname)              \
 public:                                              \
-  classname *clone() const;                          \
+virtual classname *clone() const;		     \
 private:                                             \
-  virtual AbsParameter* _clone() const;
+
 
 // Poor man's covariant return type:  
 #define PARAMETER_OBJECT_IMP(classname)              \
 classname *classname::clone () const {               \
-  return (classname *) _clone();                     \
-}                                                    \
-AbsParameter *classname::_clone () const {           \
   return new classname(*this);                       \
-}
+}                                                    \
 
 
 #include "QatGenericFunctions/ParameterProduct.h"

@@ -66,7 +66,7 @@ LabelEditorDialog::LabelEditorDialog(QWidget *parent): QDialog(parent) ,c(new Cl
   QTextCharFormat format;
   QFont font;
   font.setFamily("Arial");
-  font.setPointSize(24);
+  font.setPointSize(16);
   format.setFont(font);
   c->ui.textEdit->setCurrentCharFormat(format);
   c->ui.textEdit->setFocus();

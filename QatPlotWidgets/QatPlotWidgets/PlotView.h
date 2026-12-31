@@ -26,6 +26,7 @@
 #include <QGraphicsView>
 #include "QatPlotting/AbsPlotter.h"
 #include "QatPlotting/PRectF.h"
+#include "QatPlotWidgets/setLightPalette.h"
 class QTextEdit;
 class AbsRangeDivider;
 class PlotView: public QGraphicsView, public AbsPlotter {

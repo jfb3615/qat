@@ -23,10 +23,14 @@
 // This is a program to write a program:
 #include "QatProjectForm.h"
 #include <QApplication>
+#include <QStyleFactory>
+#include "setLightPalette.h"
 
 int main (int argc, char ** argv) {
 
   QApplication app(argc, argv);
+  setLightPalette();
+  
   QatProjectForm form (NULL);
   form.show();
   return app.exec();

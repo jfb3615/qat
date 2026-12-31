@@ -56,7 +56,8 @@ namespace Genfun {
   class FunctionNoop;
   class ParameterComposition;
 
-  typedef FunctionNoop Derivative;
+  using Derivative    =FunctionNoop;
+  using Antiderivative=FunctionNoop;
 
   class AbsFunction {
   
@@ -98,11 +99,22 @@ namespace Genfun {
 
     // Derivative.  Overriders may be provided, numerical method by default!
     virtual Derivative partial(unsigned int) const;
-  
+
+    // Does this function have an analytic derivative?
+    virtual bool hasAnalyticAntiderivative() const {return false;}
+
+    // Does this function have an analytic antiderivative?
+    virtual Antiderivative integrate(double x0=0) const;
+    
+    // Move symantics:
+
+    AbsFunction (AbsFunction &&) = default;
+    AbsFunction & operator=(AbsFunction &&)=default;
+    
   private:
 
     // It is illegal to assign a function.
-    const AbsFunction & operator=(const AbsFunction &right);
+    AbsFunction & operator=(const AbsFunction &right);
   
   };
 
